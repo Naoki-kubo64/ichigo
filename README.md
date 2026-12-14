@@ -1,6 +1,6 @@
 # 株式会社壱期（いちご）｜サイト更新ガイド
 
-本番は https://ichigo-nagi.com/ （Xserver）。main の dist を deploy/nagi-sync.sh で5分ごとに同期。ビルド不要。Vercel は表示確認用。現状は noindex,nofollow。検索掲載の開始時に見直す。
+本番は https://ichigo-nagi.com/ （Xserver）。main の dist を deploy/nagi-sync.sh で5分ごとに同期。ビルド不要。Vercel は表示確認用。本番の3ページは検索掲載を許可。Vercel は vercel.json の X-Robots-Tag で検索対象から除外。新しいページは pages に登録し、canonical URL を確認する。
 
 ## 更新箇所
 
