@@ -133,7 +133,16 @@ main .text-link,.hiring-go{
  min-height:46px;padding:9px 12px;line-height:1.5;border:1px solid #92b6ab;
  background:white;color:var(--green);font-weight:600;border-radius:8px
 }
-.facility nav a:after,.nagi-links a:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 4px;flex:none}
+.facility nav{display:grid;width:100%;grid-template-columns:repeat(6,minmax(0,1fr))}
+.facility nav a{
+ min-height:50px;gap:5px;background:#e8f5ef;border-color:#5d9186;
+ box-shadow:0 2px 0 #b8d5cc;line-break:strict
+}
+.facility nav a svg{flex:none}
+.facility nav a:active{transform:translateY(2px);box-shadow:none}
+.facility nav a:focus-visible{outline:3px solid #995315;outline-offset:2px}
+@media(max-width:1050px){.facility nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.nagi-links a:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 4px;flex:none}
 .nagi-links a:after{transform:rotate(-45deg);margin:0 3px 0 0}
 .facility nav a[href="#contact"]{background:var(--green);color:white;border-color:var(--green)}
 @media(hover:hover){
@@ -166,8 +175,6 @@ input,select,textarea{max-width:100%;font-size:16px}
  .nav-contact span{margin-left:8px}
  .header nav{font-size:14px;gap:14px}
  .ichigo{font-size:20px}
- .facility nav{width:100%}
- .facility nav a{flex:auto}
 }
 
 @media(max-width:850px){
@@ -240,7 +247,7 @@ input,select,textarea{max-width:100%;font-size:16px}
  .facility{gap:14px;padding:4px 0 0;border:0}
  .facility h1{line-height:1.4;letter-spacing:.05em;font-size:23px}
  .facility nav{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}
- .facility nav a{padding:8px 11px;gap:5px}
+ .facility nav a{padding:8px 9px;gap:5px}
  .hero{display:flex;flex-direction:column;padding:0 0 18px}
  .hero-photo{order:-1;margin:20px 0 0;width:90%;border-radius:36px 6px 6px}
  .hero-photo:after{border-radius:inherit}
