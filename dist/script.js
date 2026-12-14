@@ -1,9 +1,23 @@
 'use strict';
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
-function closeMenu(){ nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
-toggle.addEventListener('click',()=>{ const expanded=toggle.getAttribute('aria-expanded')==='true'; toggle.setAttribute('aria-expanded',String(!expanded)); nav.classList.toggle('open',!expanded); });
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+const header=toggle.closest('header');
+function setMenu(open){
+ nav.classList.toggle('open',open);
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.querySelector('.menu-label').textContent=open?'閉じる':'メニュー';
+ toggle.lastElementChild.textContent=open?'×':'☰';
+}
+function closeMenu(){if(nav.classList.contains('open'))setMenu(false);}
+toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+header.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
+for(const type of ['click','focusin']){
+ document.addEventListener(type,event=>{if(!header.contains(event.target))closeMenu();});
+}
+const activeSearch=new URL(canonical.href).search;
+for(const link of document.querySelectorAll('#navigation a, .footer-main nav a')){
+ if(!link.hash && link.search===activeSearch)link.setAttribute('aria-current','page');
+}
 document.addEventListener('keydown',event=>{if(event.key==='Escape' && nav.classList.contains('open')){closeMenu();toggle.focus();}});
 window.matchMedia('(min-width:851px)').addEventListener('change',event=>{if(event.matches)closeMenu();});
 const form=document.querySelector('#contact-form');
