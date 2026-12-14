@@ -14,10 +14,10 @@
 .hero-photo .photo-note{top:auto;bottom:14px;font-size:12px}
 .facades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(10px,1.5vw,22px)}
 /* Level the shared roofline without cropping either side of the site. */
-.hero-photo>img{transform:skewY(-1.45deg) scaleY(1.055);object-position:50% 40%}
+.hero-photo>img{transform:skewY(-.25deg) scaleY(1.014);object-position:50% 40%}
 .facade-frame{container-type:inline-size;overflow:hidden;border-radius:14px;aspect-ratio:4/5}
-.facade-frame img{transform-origin:50% 47%;height:100%;object-fit:cover;object-position:50% 22%}
-.building-1 img{transform:perspective(100cqw) rotateX(-4deg) scale(1.05) skewY(-.35deg)}
+.facade-frame img{transform-origin:50% 47%;height:100%;object-fit:cover;object-position:50% 10%}
+.building-1 img{transform:perspective(100cqw) rotateX(-3.7deg) scale(1.044) skewY(-.35deg)}
 .building-2 img{transform:perspective(100cqw) rotateX(-1.8deg) scale(1.026) skewY(-.45deg) skewX(.25deg)}
 .facades figcaption{margin-top:10px;font:600 18px var(--serif);color:var(--green)}
 .facades span{display:inline-block;margin-left:10px;font:400 13px sans-serif;color:var(--muted)}
