@@ -314,3 +314,25 @@ input,select,textarea{max-width:100%;font-size:16px}
 .practice p+p{margin-top:12px}
 .example{margin-top:20px;background:#eef5f0;border-left:3px solid var(--green);padding:clamp(16px,2.5vw,32px)}
 @media(max-width:920px){.principle-grid{grid-template-columns:1fr}.principle-grid article{padding-top:14px}.principle-grid a{padding-top:6px;min-height:46px}}
+
+/* 各ページのメッセージ */
+.welcome-copy,.hero-copy,.jobs .wrap{container-type:inline-size}
+.welcome h1{font-size:clamp(18px,2.2vw,31px);font-size:clamp(17px,6.15cqi,32px);letter-spacing:0;line-height:1.75;margin-inline-start:-.45em}
+.welcome-copy>p:not(.eyebrow){max-width:27em;padding-right:1em;text-wrap:pretty}
+#values .credo{margin-bottom:10px}
+#values .principle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#values .principle-grid a{max-width:21em}
+.company-layout .policy-title{font-size:18px;margin-top:24px;color:var(--green)}
+.company-layout .policy{margin-top:12px}
+.hero #hero-title{font-size:clamp(25px,3vw,45px);font-size:clamp(23px,9.5cqi,45px);letter-spacing:.025em;line-height:1.55}
+.hero-description{max-width:24em;padding-right:1em}
+.jobs h1 span{display:block;font:600 15px/1.5 var(--sans);letter-spacing:.1em;margin-bottom:12px}
+.jobs h1{font-size:clamp(20px,2.5vw,34px);letter-spacing:.02em;line-height:1.65}
+@media(min-width:701px){.jobs{background-position:right center;background-size:49% auto}.jobs h1{font-size:clamp(20px,3.5cqi,36px)}}
+@media(max-width:700px){
+ #values .principle-grid{grid-template-columns:1fr}
+ .welcome h1{font-size:5.5vw;font-size:min(6.15cqi,30px)}
+ .jobs h1{font-size:clamp(18px,6.4vw,30px);letter-spacing:0}
+ .welcome-copy>p:not(.eyebrow),.hero-description{padding:0}
+ .hero #hero-title{font-size:clamp(24px,7.4vw,36px)}
+}
