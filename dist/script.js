@@ -32,31 +32,20 @@ function edit(){confirmed=false;review.hidden=true;submit.textContent='入力内
 document.querySelector('#edit-message').addEventListener('click',edit);
 form.addEventListener('input',()=>{edit();status.hidden=true;});
 const staffOptions=document.querySelector('#staff-options');
-const staffPage=page==='recruit' && staffOptions;
-const message=form.elements.message;
-if(staffPage){
- const copy=document.querySelector('.contact-copy');
- copy.querySelector('h2').textContent='採用のご相談';
- copy.querySelector('p').textContent='「職場の雰囲気を見てみたい」「まずは話を聞きたい」という段階でも大丈夫です。応募するかどうかは、あとから決められます。';
- copy.querySelector('.contact-note').innerHTML='<span>募集要項は準備中です</span><p>このフォームは事前相談用です。送信だけで正式な応募や面接予約が完了することはありません。</p>';
- const kind=form.elements.kind;
- Array.from(kind.options).find(option=>option.value==='その他のご相談').defaultSelected=true;
- kind.value='その他のご相談';
- kind.hidden=true;
- kind.required=false;
- form.querySelector('label[for="kind"]').remove();
- staffOptions.hidden=false;
- message.maxLength=4950;
+const purposes=document.querySelector('#purposes');
+const {message,kind,purpose,staffChoice}=form.elements;
+const drafts=new Map();
+let current='';
  const clear=document.querySelector('#staff-clear');
  const hint=document.querySelector('#staff-hint');
  const badge=form.querySelector('label[for="message"] span');
  function updateStaff(){
-  const choice=form.elements.staffChoice.value;
+  const choice=current==='staff' && staffChoice.value;
   clear.hidden=!choice;
   message.required=!choice;
   badge.className=choice?'optional':'required';
   badge.textContent=choice?'任意':'必須';
-  message.placeholder=choice?'希望日時や気になることがあればご記入ください。':'例：夜勤の仕事について教えてください。';
+  message.placeholder=current==='home'?'見学・入居についてご相談ください。':current==='other'?'お問い合わせ内容をご記入ください。':choice?'希望日時や気になることがあればご記入ください。':'例：夜勤の仕事について教えてください。';
   hint.textContent=!choice?'質問だけの方は、選択せずに下の欄にご記入ください。':choice==='正式な応募・面接希望'?'正式な応募・面接をご希望の方からの事前相談としてお受けします。':'「'+choice+'」のご希望を担当者にお伝えします。追加のメッセージは不要です。';
  }
  staffOptions.addEventListener('change',updateStaff);
@@ -65,12 +54,36 @@ if(staffPage){
   if(radio){radio.checked=false;radio.focus();}
   edit();status.hidden=true;updateStaff();
  });
- form.addEventListener('reset',()=>queueMicrotask(updateStaff));
- updateStaff();
+function selectPurpose(next){
+ if(submit.disabled)return;
+ if(current && current!==next)drafts.set(current,message.value);
+ for(const radio of purpose)radio.checked=radio.value===next;
+ if(next!==current){
+  message.value=drafts.get(next)||'';
+  form.elements.consent.checked=false;
+  for(const radio of staffChoice)radio.checked=false;
+ }
+ current=next;
+ fields.hidden=!next;
+ staffOptions.hidden=staffOptions.disabled=next!=='staff';
+ kind.hidden=kind.disabled=next!=='home';
+ kind.required=!kind.hidden;
+ form.querySelector('label[for="kind"]').hidden=kind.hidden;
+ message.maxLength=next==='staff'?4950:5000;
+ edit();status.hidden=true;updateStaff();
 }
+purposes.addEventListener('change',()=>selectPurpose(purpose.value));
+document.querySelectorAll('a[href="#contact"]').forEach(link=>{
+ link.addEventListener('click',e=>{
+  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)selectPurpose(link.dataset.purpose||'');
+ });
+});
+selectPurpose('');
 function contactData(){
  const data=Object.fromEntries(new FormData(form));
- if(staffPage){
+ delete data.purpose;
+ if(current==='other')data.kind='その他のご相談';
+ if(current==='staff'){
   data.kind='その他のご相談';
   data.message='【採用のご相談】'+(data.staffChoice||'質問のみ')+'\n'+data.message.trim();
   delete data.staffChoice;
@@ -97,7 +110,7 @@ form.addEventListener('submit',async event=>{
  const data=contactData();
  if(!confirmed){
   const dl=review.querySelector('dl');dl.replaceChildren();
-  for(const [key,label] of [['kind','種類'],['name','お名前'],['email','メール'],['phone','電話'],['message','内容']]){const dt=document.createElement('dt');dt.textContent=label;const dd=document.createElement('dd');dd.textContent=staffPage&&key==='kind'?'採用のご相談':data[key]||'未入力';dl.append(dt,dd);}
+  for(const [key,label] of [['kind','種類'],['name','お名前'],['email','メール'],['phone','電話'],['message','内容']]){const dt=document.createElement('dt');dt.textContent=label;const dd=document.createElement('dd');dd.textContent=current==='staff'&&key==='kind'?'採用のご相談':data[key]||'未入力';dl.append(dt,dd);}
   confirmed=true;review.hidden=false;submit.textContent='この内容で送信する →';review.scrollIntoView({block:'center'});return;
  }
 
@@ -107,7 +120,7 @@ form.addEventListener('submit',async event=>{
  data.token=token;
  submit.disabled=true;
  fields.disabled=true;
- if(staffPage)staffOptions.disabled=true;
+ purposes.disabled=staffOptions.disabled=true;
  submit.textContent='送信中…';
  try{
   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
@@ -115,13 +128,14 @@ form.addEventListener('submit',async event=>{
   if(response.status===422)return showStatus('入力内容とメールアドレスをご確認ください。');
   if(response.status===403)return showStatus('送信できませんでした。Cookieを有効にして、もう一度お試しください。');
   if(!response.ok || !(await response.json()).ok)throw new Error();
-  form.reset();edit();
+  form.reset();drafts.clear();current='';fields.hidden=staffOptions.hidden=true;edit();
   showStatus('お問い合わせを受け付けました。担当者からのご連絡をお待ちください。');
  }catch{
   showStatus('送信を確認できませんでした。時間をおいてもう一度お試しください。');
  }finally{
   token='';
-  if(staffPage)staffOptions.disabled=false;
+  purposes.disabled=false;
+  staffOptions.disabled=current!=='staff';
   fields.disabled=false;
   submit.disabled=false;
   submit.textContent=confirmed?'この内容で送信する →':'入力内容を確認する →';

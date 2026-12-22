@@ -374,3 +374,10 @@ input,select,textarea{max-width:100%;font-size:16px}
 #staff-clear{border:0;background:none;color:var(--green);font-size:14px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){.staff-grid{gap:8px}.staff-grid label:not(.check){padding:9px;gap:7px;font-size:15px}.staff-grid label:last-child span{word-break:keep-all;overflow-wrap:anywhere}}
 @media(max-width:359px){.staff-grid{grid-template-columns:1fr}.staff-grid label:not(.check){min-height:48px}}
+
+#purposes .staff-grid{grid-template-columns:1fr}
+#purposes label:not(.check){min-height:52px}
+#purposes legend{font-weight:600}
+#staff-options p{font-size:15px;line-height:1.8;margin-top:10px}
+#contact-form [hidden]{display:none!important}
+@media(max-width:480px){#staff-options .staff-grid{grid-template-columns:1fr}#staff-options label:not(.check){min-height:48px}}
