@@ -336,3 +336,26 @@ input,select,textarea{max-width:100%;font-size:16px}
  .welcome-copy>p:not(.eyebrow),.hero-description{padding:0}
  .hero #hero-title{font-size:clamp(24px,7.4vw,36px)}
 }
+
+/* お知らせと来訪案内 */
+.updates{display:grid;grid-template-columns:24% 1fr;gap:24px;padding-block:28px;margin-block:16px 32px;border-block:1px solid var(--line)}
+.updates h2{font:500 clamp(20px,2vw,26px)/1.5 var(--serif);margin-top:5px;letter-spacing:.03em}
+.updates ul{list-style:none;padding:0;margin:0}
+.updates li+li{border-top:1px solid var(--line)}
+.updates a{display:grid;grid-template-columns:auto 8em 1fr auto;align-items:center;gap:16px;padding:14px 4px;line-height:1.7;font-size:15px}
+.updates time{color:#536760;font-size:14px}
+.updates a span{font-size:13px;text-align:center;background:#e5f2ed;color:#10544d;padding:3px 8px;border-radius:4px}
+.updates strong{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#7ca59a}
+.updates b{font-size:21px;color:var(--green)}
+.visit-info{margin-top:28px;background:var(--paper);padding:clamp(16px,3vw,32px);border-left:4px solid var(--green);color:var(--ink)}
+.visit-info{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.visit-info h3{font:500 24px/1.6 var(--serif);color:var(--green)}
+.visit-info iframe{width:100%;height:clamp(260px,32vw,380px);border:0;border-radius:10px}
+@media(max-width:940px){.visit-info{grid-template-columns:minmax(0,1fr)}}
+.visit-info p{font-size:15px;line-height:1.8;margin:8px 0}
+.map-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.map-actions a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;color:var(--green);border:1px solid currentColor;border-radius:8px;font-weight:600;font-size:15px;line-height:1.6}
+.map-actions a:first-child{background:var(--green);color:white}
+.map-actions a:hover{background:#083f3c;color:white}
+@media(max-width:940px){.updates{grid-template-columns:1fr;gap:6px;padding-block:18px}.updates>div{display:flex;align-items:center;gap:14px}.updates h2{margin:0}}
+@media(max-width:700px){.updates a{grid-template-columns:auto 1fr auto;gap:8px 12px}.updates a span{justify-self:start}.updates strong{grid-column:1/3}.updates b{grid-column:3;grid-row:1/3}.map-actions{display:grid}.map-actions a{padding:10px;font-size:14px}}
