@@ -13,6 +13,23 @@ html:not([data-page=nagi]) .nagi-page,html:not([data-page=recruit]) .recruit-pag
 @media(min-width:921px){#policy .principle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:851px) and (max-width:1100px){.header nav#navigation{gap:12px;font-size:13px}}
 #staff-values .staff-subtitle{margin-top:12px;color:var(--green);font-size:clamp(14px,1.15vw,16px);line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+#fees{margin-top:36px;min-width:0;font-size:clamp(14px,1.35vw,16px);line-height:1.85;font-variant-numeric:tabular-nums}
+.guide-body{min-width:0}
+#fees h4,#fees caption{font-size:1.12em;font-weight:600;color:var(--green);text-align:left;margin:1.7em 0 .45em}
+#fees .monthly{background:var(--soft);padding:clamp(12px,2vw,24px);margin-top:16px;border-left:3px solid var(--green)}
+#fees .monthly h4{margin:0 0 .4em}
+#fees p{margin-top:.8em}
+#fees dl{margin:0}
+#fees dl>div{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline;gap:2px 8px;border-bottom:1px solid var(--line);padding:10px 0}
+#fees dd{margin:0 0 0 auto;font-weight:600}
+#fees small{display:block;font-size:.94em}
+#fees table{width:100%;border-collapse:collapse;text-align:right;font-size:1em;letter-spacing:normal}
+#fees th,#fees td{padding:10px 6px;border-bottom:1px solid var(--line)}
+#fees th:first-child{text-align:left}
+#fees thead{background:var(--soft);color:var(--green)}
+#fees tbody th{font-weight:400}
+#fees td:last-child{font-weight:600;color:var(--green)}
+@media(max-width:380px){#fees th,#fees td{padding:9px 3px;font-size:13px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://ichigo-nagi.com/#organization","name":"株式会社壱期","foundingDate":"2026-10-15","url":"https://ichigo-nagi.com/","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"東京都","addressLocality":"町田市","streetAddress":"三輪町75番地2"}}
@@ -187,14 +204,43 @@ window.addEventListener('hashchange',restoreLegacyLink);
 <iframe title="グループホーム凪 横浜 玉川学園前の位置（Google マップ）" src="https://www.google.com/maps?q=35.563193%2C139.470820&amp;z=18&amp;hl=ja&amp;output=embed" width="520" height="330" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 </section>
 <div class="support-list"><article><span class="number">01</span><h3>自分で選ぶことを大切に</h3><p>「どんな暮らしがしたいですか」と利用者ご本人に伺い、一緒に個別支援計画を作ります。選択肢を分かりやすくお伝えし、ご自身で選び、決められるように支えます。</p></article><article><span class="number">02</span><h3>日々の生活を支える</h3><p>食事・入浴・排泄など、ご本人の希望に沿って必要な支援を提供します。掃除・洗濯・買い物も、できることを活かして支えます。ご自身でやりたいことと、手伝ってほしいことを一緒に確認します。</p><p>お金の使い方もご相談いただけます。ご希望の方には、<a href="#money-support">金銭管理の支援</a>を月額3,500円で提供します。</p></article><article><span class="number">03</span><h3>食事と健康を見守る</h3><p>朝食と夕食を提供し、毎日の体調や服薬の状況を確認します。主治医等と連携し、訪問看護・訪問診療の導入に向けて調整します。</p></article><article><span class="number">04</span><h3>夜間も安心できるように</h3><p>夜間は各棟に支援職員を配置します。生活上のサポートや急な体調変化に対応し、必要に応じて医療機関やご家族に連絡します。</p></article><article><span class="number">05</span><h3>楽しみと地域のつながりを</h3><p>季節の行事や誕生日会、地域のイベントなど、希望に合わせた余暇活動を大切にします。買い物や外出の経験を、暮らしの自信につなげます。参加を強制せず、何もしない時間や一人で過ごす時間も尊重します。</p></article><article><span class="number">06</span><h3>家族・通所先と連携する</h3><p>利用者ご本人の意向を確かめたうえで、ご家族や相談支援専門員、通所先・職場と連携します。例えば、通所先で帰宅時間が変わるときは、連絡を取り合って夕食の時間を調整します。</p></article></div></div></section>
-<section class="section wrap daily" id="daily"><span class="eyebrow">LIFE AT NAGI</span><h2>凪での一日</h2><p>一日の流れの例です。時刻は目安とし、ご本人の体調や希望、通勤・通所の予定に合わせて調整します。</p><div class="support-list"><article><span class="number">朝</span><h3>7:00〜 起床・身支度<br>7:30〜 朝食</h3><p>朝食、服薬の確認、身支度。通勤・通所の予定に合わせて、必要な声かけや準備を支えます。</p></article><article><span class="number">昼</span><h3>日中の活動<br>16:00〜 帰宅・自由時間</h3><p>平日はお仕事や日中活動へ。休日は散歩・買い物・趣味など、希望に合わせて過ごします。体調不良などで日中もホームで過ごす日は、ご本人の希望を伺い、その日の体調に合わせて必要な支援を提案し、提供します。</p></article><article><span class="number">夜</span><h3>18:00〜 夕食<br>22:00〜 就寝</h3><p>夕食、入浴、団らんや一人の時間。就寝時刻を一律に強制せず、一人ひとりの生活リズムとプライバシーに配慮して、夜間も見守ります。</p></article></div></section><section class="guide section wrap" id="guide"><div class="section-title"><span class="eyebrow">GUIDE</span><h2>入居対象と費用</h2><p>ご本人も、ご家族も、支援者の方も。<br>まずはお気軽にご相談ください。</p></div><div class="guide-body"><h3>ご入居について</h3><p>18歳以上の知的障がい・精神障がい・発達障がい・身体障がい・難病のある方など、共同生活を希望される方のご相談をお受けします。障がいの種類を限定せず、ご相談いただけます。</p><p>ご本人の希望や必要な支援、住まいの設備との適合を確認しながら、入居を一緒に検討します。ご利用には、共同生活援助の支給決定が必要です。</p><div class="cost-heading"><h3>ご利用にかかる費用</h3><span class="outline-tag">一部調整中</span></div><dl class="costs"><div><dt>家賃</dt><dd class="cost-pending">お部屋ごとにご案内</dd></div><div><dt>食費・水道光熱費・日用品費</dt><dd class="cost-pending">算定・精算方法を確認中</dd></div><div id="money-support"><dt>金銭管理支援（希望者のみ）</dt><dd>月額3,500円</dd></div></dl><p class="note">金銭管理支援以外の費用は現在調整中です。毎月の合計額の目安と内訳は、決まり次第お知らせします。福祉サービスの利用者負担や、医療費・個人の買い物等についても、ご契約前にご説明します。</p>
+<section class="section wrap daily" id="daily"><span class="eyebrow">LIFE AT NAGI</span><h2>凪での一日</h2><p>一日の流れの例です。時刻は目安とし、ご本人の体調や希望、通勤・通所の予定に合わせて調整します。</p><div class="support-list"><article><span class="number">朝</span><h3>7:00〜 起床・身支度<br>7:30〜 朝食</h3><p>朝食、服薬の確認、身支度。通勤・通所の予定に合わせて、必要な声かけや準備を支えます。</p></article><article><span class="number">昼</span><h3>日中の活動<br>16:00〜 帰宅・自由時間</h3><p>平日はお仕事や日中活動へ。休日は散歩・買い物・趣味など、希望に合わせて過ごします。体調不良などで日中もホームで過ごす日は、ご本人の希望を伺い、その日の体調に合わせて必要な支援を提案し、提供します。</p></article><article><span class="number">夜</span><h3>18:00〜 夕食<br>22:00〜 就寝</h3><p>夕食、入浴、団らんや一人の時間。就寝時刻を一律に強制せず、一人ひとりの生活リズムとプライバシーに配慮して、夜間も見守ります。</p></article></div></section><section class="guide section wrap" id="guide"><div class="section-title"><span class="eyebrow">GUIDE</span><h2>入居対象と費用</h2><p>ご本人も、ご家族も、支援者の方も。<br>まずはお気軽にご相談ください。</p></div><div class="guide-body"><h3>ご入居について</h3><p>18歳以上の知的障がい・精神障がい・発達障がい・身体障がい・難病のある方など、共同生活を希望される方のご相談をお受けします。障がいの種類を限定せず、ご相談いただけます。</p><p>ご本人の希望や必要な支援、住まいの設備との適合を確認しながら、入居を一緒に検討します。ご利用には、共同生活援助の支給決定が必要です。</p><div id="fees">
+<h3>ご利用にかかる費用</h3>
+<div class="monthly"><h4>家賃と生活費の月額目安</h4>
+<dl><div><dt>補助前</dt><dd>109,000〜121,000円</dd></div><div><dt>1万円補助後</dt><dd>99,000〜111,000円</dd></div></dl>
+<p>お部屋の家賃に、光熱水費・食材料費・日用品費の合計50,000円を加えた金額です。初期費用や実費、希望制のサービスは含みません。</p></div>
+<h4>家賃補助について</h4>
+<p>市町村民税非課税世帯や生活保護受給世帯の方は、特定障害者特別給付費（家賃補助）の対象となる場合があります。補助は月額最大10,000円です。</p>
+<p>「1万円補助後」は、この給付を満額受けた場合の金額です。凪では、横浜市の建物借上加算による家賃の減額はありません。</p>
+<table><caption>1号棟の家賃（月額）</caption>
+<thead><tr><th scope="col">お部屋</th><th scope="col">補助前</th><th scope="col">1万円補助後</th></tr></thead>
+<tbody><tr><th scope="row">101号室</th><td>59,000円</td><td>49,000円</td></tr>
+<tr><th scope="row">201号室</th><td>61,000円</td><td>51,000円</td></tr>
+<tr><th scope="row">202号室</th><td>71,000円</td><td>61,000円</td></tr>
+<tr><th scope="row">203号室</th><td>61,000円</td><td>51,000円</td></tr></tbody></table>
+<table><caption>2号棟の家賃（月額）</caption>
+<thead><tr><th scope="col">お部屋</th><th scope="col">補助前</th><th scope="col">1万円補助後</th></tr></thead>
+<tbody><tr><th scope="row">101号室</th><td>62,000円</td><td>52,000円</td></tr>
+<tr><th scope="row">201号室</th><td>63,000円</td><td>53,000円</td></tr>
+<tr><th scope="row">202号室</th><td>66,000円</td><td>56,000円</td></tr>
+<tr><th scope="row">203号室</th><td>69,000円</td><td>59,000円</td></tr></tbody></table>
+<p>月の途中で入居された場合、家賃は日割りで計算します。</p>
+<h4>毎月の生活費</h4>
+<dl><div><dt>光熱水費</dt><dd>15,000円</dd></div><div><dt>食材料費</dt><dd>30,000円</dd></div><div><dt>日用品費</dt><dd>5,000円</dd></div><div><dt>合計</dt><dd>50,000円</dd></div></dl>
+<h4>別途かかる費用</h4>
+<dl><div><dt>休日食費</dt><dd>実費</dd></div><div><dt>余暇参加費（希望者のみ）<small>茶話会・余暇外出・宿泊など</small></dt><dd>実費</dd></div><div id="money-support"><dt>金銭管理支援（希望者のみ）</dt><dd>月額3,500円</dd></div></dl>
+<p>福祉サービスの利用者負担や、医療費・個人のお買い物などについても、ご契約前にご説明します。</p>
+<h4>初期費用</h4>
+<dl><div><dt>敷金</dt><dd>家賃の3か月分</dd></div><div><dt>防災セット</dt><dd>17,000円</dd></div></dl>
+<p>敷金を一括で支払うことが難しい場合は、分割のご相談に応じます。</p>
+</div>
 <p><a href="#flow">見学・体験から入居までの流れ</a></p></div></section>
 <section class="flow section" id="flow"><div class="wrap"><span class="eyebrow">FIRST STEP</span><h2>入居までの流れ</h2><ol class="steps"><li><span>STEP 01</span><h3>お問い合わせ</h3><p>暮らしの希望や気になることを、お聞かせください。</p></li><li><span>STEP 02</span><h3>見学・ご相談</h3><p>2027年1月から見学できます。お部屋や共用スペースをご覧いただきながら、暮らし方や支援についてお話しします。</p></li><li><span>STEP 03</span><h3>体験・お手続き</h3><p>契約前の体験利用で、ホームの雰囲気や支援を確認。ご本人の意向を伺い、入居の準備を進めます。</p></li><li><span>STEP 04</span><h3>暮らしのスタート</h3><p>慣れるまでゆっくりと。新しい毎日を一緒に整えます。</p></li></ol></div></section>
 <section class="faq section wrap" id="faq"><div class="section-title"><span class="eyebrow">FAQ</span><h2>よくあるご質問</h2></div><div class="faq-body"><details><summary><span>Q.</span>グループホーム凪はいつ開所しますか？</summary><p>2027年2月の開所を予定しています。入居をご検討の方は、開所に先立ち2027年1月から見学できます。正式な開所日と入居開始日は決まり次第ご案内します。</p></details><details><summary><span>Q.</span>家族や支援者と一緒に見学できますか？</summary><p>はい。2027年1月から、入居を検討している方とご家族、相談支援専門員の方などで一緒に見学できます。<a data-purpose="home" href="#contact">お問い合わせフォーム</a>で「見学について」を選び、見学したい人数と、当日確認したいことをお知らせください。日程は開所準備の進み具合に合わせてご案内します。</p></details>
 <details><summary><span>Q.</span>部屋は個室ですか？</summary><p>はい。1号棟・2号棟ともに4名ずつ、全8室が個室です。居間・食堂や浴室は、各棟の皆さんで共用します。<a href="#home">両棟の外観と設備を見る</a></p></details>
 <details><summary><span>Q.</span>人と話すのが苦手でも相談できますか？</summary><p>はい。人とのやりとりで、どんなときに難しさを感じたり、困ったりすることがあるのか、話せる範囲でお聞かせください。話しやすい場所や時間を選んだり、メモで伝えたりすることもできます。ご希望に応じて<a href="#sst">日常の中でのSST</a>を取り入れます。</p></details>
 <details><summary><span>Q.</span>夜間も職員はいますか？</summary><p>はい。夜間は各棟に支援職員を配置します。夜中に体調を崩したときの対応や、就寝前に必要な声かけなど、ご希望を入居前にお聞かせください。<a href="#daily">凪での一日の流れを見る</a></p></details>
-<details><summary><span>Q.</span>毎月の費用には何が含まれますか？</summary><p>家賃のほか、食費・水道光熱費・日用品費がかかります。金銭管理支援はご希望の方のみ、別途月額3,500円で提供します。毎月の合計額の目安は、決まり次第、<a href="#guide">費用の内訳とご利用条件</a>に掲載します。</p></details><details><summary><span>Q.</span>日中の仕事や通所は続けられますか？</summary><p>現在のお仕事や日中活動を大切にしながら暮らせるよう、ご希望や通所先との距離などを一緒に確認します。</p></details><details><summary><span>Q.</span>どのような支援を受けられますか？</summary><p>日常生活の相談、食事・入浴・排泄などの支援、服薬や健康管理、通所先との連絡調整などを行います。利用者ご本人の希望を伺い、必要な支援を一緒に決めます。</p><p>ご希望の方には、お金の使い方や管理を一緒に考える金銭管理支援を月額3,500円で提供します。</p></details><details><summary><span>Q.</span>入居に向けて何を準備すればよいですか？</summary><p>ご状況に応じて必要なお手続きをご案内します。相談支援専門員の方がいらっしゃる場合は、一緒にご相談いただくとスムーズです。</p></details><details><summary><span>Q.</span>食事はどのように提供されますか？</summary><p>朝食と夕食を提供します。提供時刻は、ご本人の体調や生活リズム、通勤・通所の予定に合わせて調整します。休日の昼食や食事への配慮についても、必要な支援と提供体制を個別に確認します。</p></details><details><summary><span>Q.</span>入居前に体験できますか？</summary><p>はい。正式な契約の前に、体験利用を通してホームの雰囲気や一日の過ごし方を確かめられます。期間・費用・利用条件は、ご状況に合わせてご案内します。</p></details><details><summary><span>Q.</span>家族の面会はできますか？</summary><p>ご家族の面会については、事前に日時をご相談ください。他の入居者の生活リズムにも配慮しながら、面会をご案内します。</p></details></div></section>
+<details><summary><span>Q.</span>毎月の費用には何が含まれますか？</summary><p>家賃と生活費の合計は月額109,000〜121,000円です。家賃補助を月額10,000円受ける場合は、99,000〜111,000円です。休日食費や余暇参加費は実費で、金銭管理支援は希望者のみ月額3,500円です。<a href="#fees">お部屋ごとの家賃と費用の内訳を見る</a></p></details><details><summary><span>Q.</span>日中の仕事や通所は続けられますか？</summary><p>現在のお仕事や日中活動を大切にしながら暮らせるよう、ご希望や通所先との距離などを一緒に確認します。</p></details><details><summary><span>Q.</span>どのような支援を受けられますか？</summary><p>日常生活の相談、食事・入浴・排泄などの支援、服薬や健康管理、通所先との連絡調整などを行います。利用者ご本人の希望を伺い、必要な支援を一緒に決めます。</p><p>ご希望の方には、お金の使い方や管理を一緒に考える金銭管理支援を月額3,500円で提供します。</p></details><details><summary><span>Q.</span>入居に向けて何を準備すればよいですか？</summary><p>ご状況に応じて必要なお手続きをご案内します。相談支援専門員の方がいらっしゃる場合は、一緒にご相談いただくとスムーズです。</p></details><details><summary><span>Q.</span>食事はどのように提供されますか？</summary><p>朝食と夕食を提供します。提供時刻は、ご本人の体調や生活リズム、通勤・通所の予定に合わせて調整します。休日の昼食や食事への配慮についても、必要な支援と提供体制を個別に確認します。</p></details><details><summary><span>Q.</span>入居前に体験できますか？</summary><p>はい。正式な契約の前に、体験利用を通してホームの雰囲気や一日の過ごし方を確かめられます。期間・費用・利用条件は、ご状況に合わせてご案内します。</p></details><details><summary><span>Q.</span>家族の面会はできますか？</summary><p>ご家族の面会については、事前に日時をご相談ください。他の入居者の生活リズムにも配慮しながら、面会をご案内します。</p></details></div></section>
 
 </div>
 <div class="recruit-page">
